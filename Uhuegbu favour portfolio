@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uhuegbu Favour — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F7F3;
+    --paper-warm:#EFF2EA;
+    --ink:#1F2A24;
+    --ink-soft:#4B5B4F;
+    --green:#2F5233;
+    --green-deep:#233E27;
+    --sage:#8FA890;
+    --sage-line: rgba(47,82,51,0.18);
+    --ochre:#C08A3E;
+    --coral:#C9683B;
+    --coral-wash: rgba(201,104,59,0.14);
+    --max: 860px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--sage); color:var(--green-deep); }
+
+  a{ color:var(--green); }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--green);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px;
+    height:1px;
+    background:var(--green);
+    display:inline-block;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--sage-line);
+    overflow:hidden;
+  }
+
+  .hero-leaf{
+    position:absolute;
+    right:-60px;
+    top:-40px;
+    width:340px;
+    height:340px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+
+  .hero-inner{ position:relative; z-index:1; }
+
+  .field-no{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.1em;
+    margin-bottom:28px;
+  }
+
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(40px, 7vw, 68px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    color:var(--green-deep);
+    position:relative;
+    display:inline-block;
+  }
+
+  h1.name .mark{
+    position:relative;
+    white-space:nowrap;
+  }
+  h1.name .mark::after{
+    content:'';
+    position:absolute;
+    left:-4px; right:-4px;
+    bottom:0.06em;
+    height:0.32em;
+    background:var(--coral-wash);
+    z-index:-1;
+    border-radius:2px;
+  }
+
+  .role-line{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(18px, 2.4vw, 22px);
+    color:var(--ink-soft);
+    margin-top:14px;
+    max-width:520px;
+  }
+
+  .thesis{
+    margin-top:34px;
+    font-size:16.5px;
+    max-width:480px;
+    color:var(--ink);
+  }
+
+  .hero-meta{
+    margin-top:44px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px 40px;
+  }
+
+  .hero-meta div{ font-size:14px; }
+  .hero-meta .label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:4px;
+  }
+  .hero-meta a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--sage-line); }
+  .hero-meta a:hover{ border-color:var(--green); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:64px 0; border-bottom:1px solid var(--sage-line); }
+  section:last-of-type{ border-bottom:none; }
+
+  section h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:28px;
+    color:var(--green-deep);
+    margin:14px 0 36px;
+  }
+
+  /* ---------- STRENGTHS ---------- */
+  .strengths-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border-top:1px solid var(--sage-line);
+    border-left:1px solid var(--sage-line);
+  }
+  .strength-cell{
+    border-right:1px solid var(--sage-line);
+    border-bottom:1px solid var(--sage-line);
+    padding:22px 20px;
+  }
+  .strength-cell .cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ochre);
+    margin-bottom:10px;
+    display:block;
+  }
+  .strength-cell ul{ list-style:none; }
+  .strength-cell li{
+    font-size:14.5px;
+    padding:3px 0;
+    color:var(--ink);
+  }
+
+  @media(max-width:640px){
+    .strengths-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- EXPERIENCE / SPECIMEN LABELS ---------- */
+  .specimen{
+    padding:30px 0;
+    border-top:1px solid var(--sage-line);
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:24px;
+  }
+  .specimen:first-of-type{ border-top:none; }
+
+  .specimen-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--sage);
+    letter-spacing:0.08em;
+    padding-top:4px;
+  }
+  .specimen-tag .no{ color:var(--green); font-weight:500; display:block; margin-bottom:6px;}
+  .specimen-tag .current-pill{
+    display:inline-block;
+    background:var(--coral-wash);
+    color:var(--coral);
+    font-weight:500;
+    padding:2px 7px;
+    border-radius:3px;
+  }
+
+  .specimen-role{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:21px;
+    color:var(--green-deep);
+  }
+  .specimen-org{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+    margin-bottom:14px;
+  }
+  .specimen-org .dates{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--sage);
+    margin-left:8px;
+  }
+  .specimen ul{ list-style:none; }
+  .specimen li{
+    position:relative;
+    padding-left:16px;
+    font-size:14.5px;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .specimen li::before{
+    content:'';
+    position:absolute;
+    left:0; top:8px;
+    width:5px; height:5px;
+    background:var(--sage);
+    border-radius:50%;
+  }
+
+  @media(max-width:640px){
+    .specimen{ grid-template-columns:1fr; gap:8px; }
+    .specimen-tag{ display:flex; gap:10px; align-items:baseline; }
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    padding:18px 0;
+    border-top:1px solid var(--sage-line);
+  }
+  .edu-row:first-of-type{ border-top:none; }
+  .edu-degree{ font-family:'Fraunces', serif; font-size:19px; color:var(--green-deep); }
+  .edu-school{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
+  .edu-dates{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--sage); }
+
+  /* ---------- WORK PLACEHOLDER ---------- */
+  .work-placeholder{
+    border:1px dashed var(--sage-line);
+    padding:30px 24px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:56px 0 72px;
+  }
+  footer .eyebrow{ margin-bottom:20px; }
+  .footer-headline{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(26px,4vw,36px);
+    color:var(--green-deep);
+    max-width:520px;
+    line-height:1.15;
+  }
+  .footer-links{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+  }
+  .footer-links a{
+    text-decoration:none;
+    color:var(--ink);
+    font-size:14.5px;
+    border-bottom:1px solid var(--sage-line);
+    padding-bottom:2px;
+  }
+  .footer-links a:hover{ border-color:var(--green); color:var(--green); }
+
+  .foot-note{
+    margin-top:56px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--sage);
+    letter-spacing:0.06em;
+  }
+
+  /* fade-in on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-leaf" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="#2F5233" stroke-width="0.8">
+      <path d="M100 10 C 140 40, 160 90, 100 190 C 40 90, 60 40, 100 10 Z" fill="rgba(143,168,144,0.16)"/>
+      <path d="M100 20 L100 180"/>
+      <path d="M100 50 L130 70 M100 50 L70 70"/>
+      <path d="M100 80 L138 105 M100 80 L62 105"/>
+      <path d="M100 110 L134 135 M100 110 L66 135"/>
+      <path d="M100 140 L122 160 M100 140 L78 160"/>
+    </g>
+    <circle cx="100" cy="34" r="3.5" fill="#C9683B"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="field-no mono">FIELD RECORD — CAREER SPECIMEN</div>
+    <h1 class="name">Uhuegbu <span class="mark">Favour</span></h1>
+    <p class="role-line">Trained to observe. Practiced in documenting. Now applying both across health data, customer care, and operations.</p>
+    <p class="thesis">A botany graduate whose real discipline turned out to be precision — accurate records, careful handling of detail, and calm judgment under a queue of people who need an answer. That training now shows up in enrollment databases, pharmacy counters, and customer inboxes alike.</p>
+    <div class="hero-meta">
+      <div>
+        <span class="label">Email</span>
+        <a href="mailto:uhuegbuchidiebube@gmail.com">uhuegbuchidiebube@gmail.com</a>
+      </div>
+      <div>
+        <span class="label">Phone</span>
+        <a href="tel:+2349075763182">0907 576 3182</a>
+      </div>
+      <div>
+        <span class="label">Based in</span>
+        <span>Owerri West, Imo State</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">Areas of Strength</div>
+    <h2 class="section-title">What I bring to a team</h2>
+    <div class="strengths-grid">
+      <div class="strength-cell">
+        <span class="cat">Communication</span>
+        <ul>
+          <li>Customer support &amp; negotiation</li>
+          <li>Chat &amp; email correspondence</li>
+          <li>Front-desk &amp; patient interaction</li>
+          <li>Verbal &amp; written communication</li>
+        </ul>
+      </div>
+      <div class="strength-cell">
+        <span class="cat">Data &amp; Systems</span>
+        <ul>
+          <li>Data entry &amp; enrollment records</li>
+          <li>Database accuracy &amp; compliance</li>
+          <li>Sales &amp; transaction logging</li>
+          <li>Analytical &amp; problem-solving skill</li>
+        </ul>
+      </div>
+      <div class="strength-cell">
+        <span class="cat">Tools &amp; Adaptability</span>
+        <ul>
+          <li>Microsoft Office</li>
+          <li>Google Workspace</li>
+          <li>Tech-savvy</li>
+          <li>Comfortable across industries</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">Collection Record</div>
+    <h2 class="section-title">Professional experience</h2>
+
+    <div class="specimen">
+      <div class="specimen-tag"><span class="no">No. 01</span><span class="current-pill">2025</span></div>
+      <div>
+        <div class="specimen-role">Data Enrollment Officer</div>
+        <div class="specimen-org">Imo State Health Insurance <span class="dates">Jul 2025 — Dec 2025</span></div>
+        <ul>
+          <li>Maintain confidential health insurance enrollment databases</li>
+          <li>Update participant enrollment data across insurance systems</li>
+          <li>Ensure accuracy and compliance of enrollment records</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="specimen-tag"><span class="no">No. 02</span>2023–2025</div>
+      <div>
+        <div class="specimen-role">Pharmacy Technician</div>
+        <div class="specimen-org">Purelife Pharmacy <span class="dates">Dec 2023 — Feb 2025</span></div>
+        <ul>
+          <li>Assisted the pharmacist and took patients' blood pressure</li>
+          <li>Dispensed non-prescription medications and handled the cash register</li>
+          <li>Managed online transactions with customers and logistics partners</li>
+          <li>Maintained accurate sales records and daily sales reports</li>
+          <li>Took part in medical outreaches and patient welfare checks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="specimen-tag"><span class="no">No. 03</span>2022</div>
+      <div>
+        <div class="specimen-role">Healthcare Assistant</div>
+        <div class="specimen-org">Healthplus Pharmacy <span class="dates">Aug 2022 — Nov 2022</span></div>
+        <ul>
+          <li>Assisted the pharmacist and took patients' blood pressure</li>
+          <li>Dispensed non-prescription medications and handled the cash register</li>
+          <li>Compiled daily sales reports</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="specimen-tag"><span class="no">No. 04</span>2022</div>
+      <div>
+        <div class="specimen-role">Sales Representative</div>
+        <div class="specimen-org">Emeka Ilechukwu Visual Artworks <span class="dates">May 2022 — Jul 2022</span></div>
+        <ul>
+          <li>Handled customer interaction and negotiation</li>
+          <li>Managed packaging and delivery of artwork</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="specimen-tag"><span class="no">No. 05</span>2022</div>
+      <div>
+        <div class="specimen-role">Industrial Trainee</div>
+        <div class="specimen-org">Me-cure Industries Limited <span class="dates">Jan 2022 — Apr 2022</span></div>
+        <ul>
+          <li>Observed and learned drug production processes</li>
+          <li>Assisted with the storage and packaging of drugs</li>
+          <li>Supported the drug production process</li>
+          <li>Learned the operation of drug production equipment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">Formation</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-row">
+      <div>
+        <div class="edu-degree">B.Sc. Botany</div>
+        <div class="edu-school">Imo State University, Owerri</div>
+      </div>
+      <div class="edu-dates">2019 — 2023</div>
+    </div>
+  </div>
+</section>
+
+<footer class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <p class="footer-headline">Open to roles in customer support, data entry, and remote operations.</p>
+    <div class="footer-links">
+      <a href="mailto:uhuegbuchidiebube@gmail.com">uhuegbuchidiebube@gmail.com</a>
+      <a href="tel:+2349075763182">0907 576 3182</a>
+      <span class="mono" style="font-size:13px; color:var(--ink-soft);">Umuome Umuguma, Owerri West, Imo State</span>
+    </div>
+    <div class="foot-note">RECORD LAST UPDATED — 2026</div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
